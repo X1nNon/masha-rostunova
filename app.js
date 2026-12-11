@@ -105,6 +105,15 @@ function smaller(w){
     '<span class="label"><strong>'+w.title+'</strong><span class="specs">'+specs(w)+'</span>'+
     '<span class="note">'+notes[w.id]+'</span></span></button>'
 }
+function chapterHeading(c,index){
+  const n=c.items.length
+  const count=n+' '+(n===1?'работа':n<5?'работы':'работ')
+  return '<header class="chapter-heading">'+
+    '<div class="chapter-meta">Глава '+two(index+1)+'<span>'+count+'</span></div>'+
+    '<h3 id="title-'+c.id+'">'+c.name+'</h3>'+
+    '<svg class="chapter-sketch" viewBox="0 0 680 144" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="assets/chapters.svg#'+c.id+'"/></svg>'+
+    '</header>'
+}
 function goChapter(id){
   const section=$('[data-section="'+id+'"]')
   if(!section)return
@@ -115,7 +124,7 @@ function markChapter(){
   if(view!=='gallery')return
   const sections=$$('.chapter',gallery)
   const bottom=gallery.scrollTop+gallery.clientHeight>=gallery.scrollHeight-2
-  const threshold=Math.max(innerHeight*.36,$('.chapters').getBoundingClientRect().bottom+8)
+  const threshold=($('.chapters').getBoundingClientRect().bottom+gallery.clientHeight)/2
   const active=bottom ? sections.at(-1) : sections.filter(s=>s.getBoundingClientRect().top<=threshold).at(-1)||sections[0]
   for(const b of $$('.chapters button')) {
     if(b.dataset.chapter===active?.dataset.section)b.setAttribute('aria-current','true')
@@ -130,10 +139,11 @@ function drawGallery(){
   })
   const list=filtered()
   const groups=chapters.map(c=>({...c,items:list.filter(w=>c.ids.includes(w.id))})).filter(c=>c.items.length)
-  $('.chapters').innerHTML=groups.map(c=>'<button data-chapter="'+c.id+'">'+c.name+'</button>').join('')
-  $('.collection').innerHTML=groups.map(c=>{
+  $('.chapters').innerHTML=groups.map((c,i)=>'<button data-chapter="'+c.id+'" aria-controls="chapter-'+c.id+'"><span aria-hidden="true">'+two(i+1)+'</span>'+c.name+'</button>').join('')
+  $('.collection').innerHTML=groups.map((c,i)=>{
     const [lead,...others]=c.items
-    return '<section class="chapter" data-section="'+c.id+'" aria-label="'+c.name+'">'+
+    return '<section class="chapter" id="chapter-'+c.id+'" data-section="'+c.id+'" aria-labelledby="title-'+c.id+'">'+
+      chapterHeading(c,i)+
       feature(lead)+(others.length?'<div class="companions" style="--n:'+others.length+'">'+others.map(smaller).join('')+'</div>':'')+'</section>'
   }).join('')
   gallery.scrollTop=0

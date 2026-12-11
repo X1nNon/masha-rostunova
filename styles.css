@@ -329,12 +329,23 @@ body.travelling .wash{background:linear-gradient(180deg,var(--paper),transparent
 .filter button[aria-pressed=true]{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}
 body:has(.gallery:not([hidden])) .mast{background:var(--paper)}
 .chapters{position:sticky;top:var(--header);z-index:4;background:var(--paper);gap:clamp(28px,4vw,75px);border-block:1px solid var(--faint);min-height:52px}
-.chapters button{display:flex;align-items:center;gap:9px;font-size:clamp(14px,1.13vw,20px);color:var(--muted);padding:13px 0;white-space:nowrap}
-.chapters button:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--muted);transition:background-color .3s}
-.chapters button[aria-current=true]{color:var(--ink);font-weight:520}
-.chapters button[aria-current=true]:before{background:var(--red);border-color:var(--red)}
+.chapters button{display:flex;align-self:stretch;align-items:center;position:relative;gap:9px;font-size:clamp(14px,1.13vw,20px);color:var(--muted);padding:13px 0;white-space:nowrap}
+.chapters button span{font:500 italic 1.12em/1 var(--serif);font-variant-numeric:lining-nums}
+.chapters button:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor;transform:scaleX(0);transition:transform .36s var(--e)}
+.chapters button[aria-current=true]{color:var(--chapter-ink);font-weight:540}
+.chapters button[aria-current=true]:after{transform:scaleX(1)}
+/* Разделители повторяют цвета воды, закатного неба и фасадов. */
+:is([data-section=water],[data-chapter=water]){--tint:#d9e7ed;--chapter-ink:#1d4e6b}
+:is([data-section=sky],[data-chapter=sky]){--tint:#f1e0d6;--chapter-ink:#883d2a}
+:is([data-section=streets],[data-chapter=streets]){--tint:#dfe7d9;--chapter-ink:#325746}
 .chapter{position:relative;isolation:isolate}
-.chapter+.chapter{margin-top:clamp(56px,8vw,150px)}
+.chapter+.chapter{margin-top:clamp(44px,4.8vw,88px)}
+.chapter-heading{position:relative;isolation:isolate;overflow:hidden;padding:clamp(19px,1.85vw,40px) var(--gutter);background:var(--tint);color:var(--chapter-ink);box-shadow:inset 0 -1px var(--faint)}
+.chapter-heading h3{font:470 clamp(45px,4.45vw,100px)/1 var(--serif);letter-spacing:-.04em;margin-top:clamp(7px,.6vw,13px)}
+.chapter-meta,.chapter-meta span{display:flex;gap:13px;align-items:center}
+.chapter-meta{font-size:clamp(13px,1vw,20px);font-weight:500;line-height:1.25;letter-spacing:.02em}
+.chapter-meta span:before{content:"";width:clamp(28px,2.65vw,56px);height:1px;background:currentColor;opacity:.65}
+.chapter-sketch{position:absolute;right:var(--gutter);bottom:0;max-width:52%;width:auto;height:100%;z-index:-1;opacity:.72;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent)}
 .tile{text-align:left;display:block;min-width:0}
 .feature{position:relative;isolation:isolate;display:grid;width:100%;grid-template-columns:48% 45%;gap:7%;align-items:center;padding:clamp(28px,5dvh,82px) var(--inset);overflow:hidden}
 .feature:before,.feature:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -371,11 +382,16 @@ body:has(.gallery:not([hidden])) .mast{background:var(--paper)}
 @supports(animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
     .companion{animation:enter-shelf linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+    .chapter-sketch{animation:ink-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes ink-in{from{opacity:.25;translate:0 9px}to{opacity:.72;translate:0 0}}
     @keyframes enter-shelf{from{opacity:.35;translate:0 22px}to{opacity:1;translate:0 0}}
   }
 }
 @media(prefers-color-scheme:dark){
   :root{--red:#fd957e}
+  :is([data-section=water],[data-chapter=water]){--tint:#20445c;--chapter-ink:#c6e7fd}
+  :is([data-section=sky],[data-chapter=sky]){--tint:#52363e;--chapter-ink:#ffd6be}
+  :is([data-section=streets],[data-chapter=streets]){--tint:#24443f;--chapter-ink:#cde9d5}
   .feature:before{opacity:.72;filter:saturate(.9) brightness(.83)}
   .feature-picture img,.shelf img{border-color:#eae4d7;box-shadow:0 2px 5px #07132070,0 16px 34px #08121da1}
   .feature:after{background:linear-gradient(90deg,rgba(var(--rgb),.22),rgba(var(--rgb),.12) 28%,rgba(var(--rgb),.88) 55%,var(--paper) 96%),linear-gradient(0deg,var(--paper),transparent 25%,transparent 72%,rgba(var(--rgb),.5))}
@@ -399,7 +415,12 @@ body:has(.gallery:not([hidden])) .mast{background:var(--paper)}
   .filter sup{margin-left:3px;font-size:.76em}
   .chapters{gap:0;justify-content:space-between;min-height:43px}
   .chapters button{padding:12px 0;gap:6px;font-size:clamp(12px,3.3vw,16px)}
-  .chapters button:before{width:5px;height:5px}
+  .chapter-heading{padding-block:17px}
+  .chapter-heading h3{font-size:clamp(31px,8.9vw,48px);margin-top:6px}
+  .chapter-meta{font-size:12px}
+  .chapter-meta,.chapter-meta span{gap:9px}
+  .chapter-meta span:before{width:23px}
+  .chapter-sketch{width:48%;right:-5%;mask-image:linear-gradient(90deg,transparent 6%,#000 35%)}
   .feature{grid-template-columns:1fr;gap:23px;padding:24px var(--gutter) 22px}
   .feature-picture img{max-height:clamp(195px,33dvh,370px);max-width:95%}
   .feature:before{bottom:36%;background-position:50% 67%}
@@ -423,9 +444,12 @@ body:has(.gallery:not([hidden])) .mast{background:var(--paper)}
   .filter button{font-size:12px}
   .chapters button{gap:3px;font-size:11.7px}
   .feature-note{font-size:15px}
-  .chapters button:before{display:none}
+  .chapters button span{display:none}
+  .chapter-sketch{right:-9%}
 }
 @media(max-height:520px) and (orientation:landscape){
+  .chapter-heading{padding-block:11px}
+  .chapter-heading h3{font-size:34px;margin-top:4px}
   .feature{grid-template-columns:42% 53%;gap:5%;padding-inline:var(--gutter)}
   .feature-picture img{max-height:55dvh}
   .feature-info strong{font-size:30px}
