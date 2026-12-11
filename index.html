@@ -9,13 +9,13 @@
   <meta name="theme-color" content="#fbf9f3">
   <meta property="og:title" content="Петербург на холсте | Маша Ростунова">
   <meta property="og:description" content="Шесть мест на карте, фотографии и истории картин.">
-  <meta property="og:image" content="https://x1nnon.github.io/masha-rostunova/assets/cover.jpg">
+  <meta property="og:image" content="https://x1nnon.github.io/masha-rostunova/assets/cover.jpg?v=2">
   <link rel="icon" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/eb-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/island.webp" as="image">
-  <link rel="stylesheet" href="styles.css">
-  <script src="works.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="works.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#start">К началу прогулки</a>
@@ -51,18 +51,7 @@
       <p>Прогулка по&nbsp;местам, которые стали картинами Маши Ростуновой</p>
       <button class="primary" id="start">Начать прогулку <svg class="ic"><use href="assets/icons.svg#arrow-right"/></svg></button>
     </section>
-    <div class="foot">
-      <button id="audio" aria-pressed="false" title="Включить звук">
-        <span class="frequency" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span id="audioText">Звук выключен</span>
-      </button>
-      <div class="hint"><svg class="ic"><use href="assets/icons.svg#mouse-simple"/></svg>Листайте, чтобы идти по маршруту</div>
-      <div class="tools">
-        <button class="round" id="zoomIn" aria-label="Приблизить карту"><svg class="ic"><use href="assets/icons.svg#plus"/></svg></button>
-        <button class="round" id="zoomOut" aria-label="Отдалить карту"><svg class="ic"><use href="assets/icons.svg#minus"/></svg></button>
-        <button class="round" id="reset" aria-label="Вернуть карту в исходное положение"><svg class="ic"><use href="assets/icons.svg#crosshair-simple"/></svg></button>
-      </div>
-    </div>
+    <div class="hint"><svg class="ic"><use href="assets/icons.svg#mouse-simple"/></svg>Листайте, чтобы идти по маршруту</div>
     <button id="home" class="line-action" hidden><svg class="ic"><use href="assets/icons.svg#arrow-left"/></svg>Вся карта</button>
     <section class="story" aria-label="История картины" hidden>
       <div class="spread"></div>
@@ -81,6 +70,7 @@
           <button data-filter="available" aria-pressed="false">В мастерской</button>
         </div>
       </div>
+      <div class="chapters" aria-label="Темы галереи" role="group"></div>
       <div class="collection"></div>
     </section>
     <section class="layer profile" id="artist" hidden aria-label="О художнице">
