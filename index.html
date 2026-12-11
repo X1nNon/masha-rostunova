@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Петербург на холсте | Маша Ростунова</title>
+  <meta name="description" content="Карта картин Маши Ростуновой. Прогулка по Васильевскому острову от Морвокзала до улицы Кораблестроителей.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta property="og:title" content="Петербург на холсте | Маша Ростунова">
+  <meta property="og:description" content="Шесть мест на карте, фотографии и истории картин.">
+  <meta property="og:image" content="https://x1nnon.github.io/masha-rostunova/assets/cover.jpg">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/eb-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/island.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="works.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#start">К началу прогулки</a>
+  <header class="mast">
+    <a href="#map" class="signature" data-go="map">Маша Ростунова</a>
+    <nav aria-label="Основное меню" id="menu">
+      <a href="#map" data-go="map" aria-current="page">Карта</a>
+      <a href="#gallery" data-go="gallery">Галерея</a>
+      <a href="#artist" data-go="artist">О художнице</a>
+    </nav>
+    <a class="contact line-action" href="#studio" data-go="studio">Связаться <svg class="ic"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+    <button class="round burger" aria-label="Меню" aria-controls="menu" aria-expanded="false"><svg class="ic"><use href="assets/icons.svg#list"/></svg></button>
+  </header>
+  <main id="atlas">
+    <section id="map" class="map" aria-label="Карта Васильевского острова">
+      <div class="world" id="terrain">
+        <img class="city" src="assets/img/island.webp" alt="" fetchpriority="high" draggable="false">
+      </div>
+      <div class="wash"></div>
+      <div class="world" id="world">
+        <svg class="route" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <defs>
+            <path id="track" d="M 322,487 C 388,537 311,529 325,597 S 217,685 247,832 C 299,738 424,828 495,675 S 653,637 697,548 S 791,558 802,486 C 819,390 656,483 657,323 C 655,397 495,396 468,328"/>
+            <mask id="reveal"><use href="#track" class="pencil" pathLength="1" /></mask>
+          </defs>
+          <g mask="url(#reveal)"><use href="#track" class="road-back"/><use href="#track" class="road"/></g>
+        </svg>
+        <div id="pins"></div>
+      </div>
+    </section>
+    <section class="intro" aria-label="Начало прогулки">
+      <h1>Петербург<br><em>на холсте</em></h1>
+      <p>Прогулка по&nbsp;местам, которые стали картинами Маши Ростуновой</p>
+      <button class="primary" id="start">Начать прогулку <svg class="ic"><use href="assets/icons.svg#arrow-right"/></svg></button>
+    </section>
+    <div class="foot">
+      <button id="audio" aria-pressed="false" title="Включить звук">
+        <span class="frequency" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="audioText">Звук выключен</span>
+      </button>
+      <div class="hint"><svg class="ic"><use href="assets/icons.svg#mouse-simple"/></svg>Листайте, чтобы идти по маршруту</div>
+      <div class="tools">
+        <button class="round" id="zoomIn" aria-label="Приблизить карту"><svg class="ic"><use href="assets/icons.svg#plus"/></svg></button>
+        <button class="round" id="zoomOut" aria-label="Отдалить карту"><svg class="ic"><use href="assets/icons.svg#minus"/></svg></button>
+        <button class="round" id="reset" aria-label="Вернуть карту в исходное положение"><svg class="ic"><use href="assets/icons.svg#crosshair-simple"/></svg></button>
+      </div>
+    </div>
+    <button id="home" class="line-action" hidden><svg class="ic"><use href="assets/icons.svg#arrow-left"/></svg>Вся карта</button>
+    <section class="story" aria-label="История картины" hidden>
+      <div class="spread"></div>
+      <div class="tourbar">
+        <button id="prev" class="round" aria-label="Назад"><svg class="ic"><use href="assets/icons.svg#arrow-left"/></svg></button>
+        <span class="index" aria-live="polite"></span>
+        <button id="next" class="primary">Дальше <svg class="ic"><use href="assets/icons.svg#arrow-right"/></svg></button>
+      </div>
+    </section>
+    <section class="layer gallery" aria-label="Галерея картин" hidden>
+      <div class="gallery-top">
+        <h2>Галерея</h2>
+        <div class="filter" role="group" aria-label="Показывать работы">
+          <button data-filter="all" aria-pressed="true">Все работы</button>
+          <button data-filter="route" aria-pressed="false">На карте</button>
+          <button data-filter="available" aria-pressed="false">В мастерской</button>
+        </div>
+      </div>
+      <div class="collection"></div>
+    </section>
+    <section class="layer profile" id="artist" hidden aria-label="О художнице">
+      <div class="bio">
+        <figure class="print"><img src="assets/img/masha.webp" alt="Маша Ростунова в мастерской" loading="lazy"></figure>
+        <div>
+          <h2>Маша Ростунова</h2>
+          <p>На крыше дома Маша разглядела стрекозу. Стоило задержать взгляд, и у старой антенны в лунном свете появились крылья.</p>
+          <p>Такие превращения Маша называет скрытым сюрреализмом. У каждой её картины есть реальное место. Многие из них совсем рядом с мастерской на Васильевском острове.</p>
+          <a href="#gallery" data-go="gallery" class="primary">Смотреть картины <svg class="ic"><use href="assets/icons.svg#arrow-right"/></svg></a>
+          <a href="https://t.me/masha_rostunova" class="text-link" target="_blank" rel="noopener">Дневник в Telegram ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="layer profile" id="studio" hidden aria-label="Связаться с художницей">
+      <div class="bio">
+        <figure class="print"><img src="assets/img/studio.webp" alt="Окно, кисти и палитра в мастерской на Севкабеле" loading="lazy"></figure>
+        <div>
+          <h2>В мастерской</h2>
+          <p>Посмотреть картины вживую и купить оригинал можно в мастерской Маши в Севкабель Порту. О встрече договоритесь заранее.</p>
+          <address>Санкт-Петербург, Кожевенная линия, 34<br>Корпус 3, этаж 4, мастерская 3408</address>
+          <a class="primary" href="https://vk.me/masha_rostunova" target="_blank" rel="noopener">Написать в ВК <svg class="ic"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+          <a class="text-link" href="https://sevcableport.ru/resident/masterskaya-mashi-rostunovoj/" target="_blank" rel="noopener">Как найти мастерскую ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="viewer" aria-label="Подробный просмотр">
+    <button class="round close" aria-label="Закрыть"><svg class="ic"><use href="assets/icons.svg#x"/></svg></button>
+    <div class="slides"></div>
+    <div class="caption"></div>
+    <div class="switches"></div>
+  </dialog>
+  <noscript>Для прогулки по карте включите JavaScript. <a href="https://t.me/masha_rostunova">Смотреть работы в канале художницы</a></noscript>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+tools/
+artifacts/
+source-images/
+.claude/
+.Codex/
+server.mjs
+package*.json
+README.md
+SOURCES.md
+.DS_Store
