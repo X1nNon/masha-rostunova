@@ -13,7 +13,6 @@ const terrain = $('#terrain')
 const gallery = $('.gallery'), menu = $('#menu'), burger = $('.burger')
 const tg = id => 'https://t.me/masha_rostunova/'+id
 const data = {map:map,gallery,artist:$('#artist'),studio:$('#studio')}
-const loupe = createLoupe(viewer,look,detailAddress)
 let view = 'map', selected = -1, filter='all', fromGallery=false, sequence=route, current
 let camera={x:0,y:0,z:1}, tween, lock=0, returnedFocus
 const clamp = (n,min,max) => Math.max(min, Math.min(max,n))
@@ -74,13 +73,6 @@ function changeView(name){
 }
 function address(hash,replace=false){
   if(location.hash!=='#'+hash) history[replace?'replaceState':'pushState']({},'','#'+hash)
-}
-// Ссылка на фрагмент открывает и саму работу, и лупу в нужной точке.
-function detailAddress(item,index){
-  if(!['story','artist'].includes(view))return
-  const root=view==='artist'?'artist':(fromGallery?'gallery/':'walk/')+current.id
-  if(item)address(root+'/details/'+item.id+'/'+(index+1),true)
-  else if(location.hash.startsWith('#'+root+'/details/'))address(root,true)
 }
 function show(name,push=true) {
   const goBack=view==='story'&&name==='gallery'&&fromGallery
@@ -266,20 +258,12 @@ function advance(dir){
 }
 function restore(){
   if(viewer.open)viewer.close()
-  const [base,detail]=location.hash.slice(1).split('/details/')
-  const [page,id]=base.split('/')
+  const [page,id]=location.hash.slice(1).split('/')
   const item=works.find(w=>w.id===id)
   if(item&&(page==='gallery'||page==='walk'))openWork(item,page==='gallery',false)
   else show(Object.hasOwn(data,page)?page:'map',false)
-  if(detail&&(view==='story'||view==='artist')){
-    const [work,number]=detail.split('/')
-    if(view==='artist')current=works.find(w=>w.id==='dragonfly')
-    const target=[current,partnerOf(current)].find(w=>w?.id===work)
-    if(target)loupe.open(target,Number(number)-1)
-  }
 }
 function look(mode){
-  loupe.reset(mode)
   const w=current, both=mode==='both'
   const partner=partnerOf(w)
   const img=(id,alt)=>'<img src="'+photo(id)+'" alt="'+alt+'">'
@@ -298,20 +282,13 @@ function look(mode){
   $('.caption').innerHTML=cap
   const choices=partner?[['art','Этюд 1'],['partner','Этюд 2'],['both','Рядом']]:
     w.photo?[['art','Картина'],['place',w.detail?'Фактура':'Фото'],['both','Рядом']]:[]
-  const refocus=$('.switches').contains(document.activeElement)
   $('.switches').innerHTML=choices.map(([key,text])=>'<button data-look="'+key+'" aria-pressed="'+(key===mode)+'">'+text+'</button>').join('')
   if(!viewer.open)viewer.showModal()
-  if(refocus)$('.switches [aria-pressed=true]')?.focus({preventScroll:true})
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('a,button')
   if(!el){if(!menu.contains(e.target))toggleMenu(false);return}
   if(el.dataset.go){e.preventDefault();show(el.dataset.go);return}
-  if(el.matches('.dragonfly')){
-    current=works.find(w=>w.id==='dragonfly')
-    loupe.open(current)
-    return
-  }
   if(el.dataset.id){if(performance.now()>blockClick)openWork(works.find(w=>w.id===el.dataset.id));return}
   if(el.dataset.work){openWork(works.find(w=>w.id===el.dataset.work),true);return}
   if(el.dataset.filter){filter=el.dataset.filter;drawGallery();return}
@@ -335,11 +312,9 @@ window.addEventListener('resize',()=>{
 })
 document.addEventListener('keydown',e=>{
   if(viewer.open){
-    if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
-      e.preventDefault()
-      if(loupe.step(e.key==='ArrowRight'?1:-1)||!(current.photo||current.partner))return
+    if((current.photo||current.partner)&&['ArrowLeft','ArrowRight'].includes(e.key)){
       const btns=$$('.switches button'),i=btns.findIndex(b=>b.getAttribute('aria-pressed')==='true')
-      look(btns[(i+(e.key==='ArrowRight'?1:-1)+btns.length)%btns.length].dataset.look)
+      look(btns[(i+(e.key==='ArrowRight'?1:2))%3].dataset.look)
     }
     return
   }

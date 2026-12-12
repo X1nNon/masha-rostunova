@@ -14,10 +14,8 @@
   <link rel="preload" href="assets/fonts/eb-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/island.webp" as="image">
   <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="stylesheet" href="details.css?v=1">
   <script src="works.js?v=2" defer></script>
-  <script src="details.js?v=1" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#start">К началу прогулки</a>
@@ -57,9 +55,6 @@
     <button id="home" class="line-action" hidden><svg class="ic"><use href="assets/icons.svg#arrow-left"/></svg>Вся карта</button>
     <section class="story" aria-label="История картины" hidden>
       <div class="spread"></div>
-      <button class="inspect line-action" aria-haspopup="dialog">
-        <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#magnifying-glass-plus"/></svg>Под лупой
-      </button>
       <div class="tourbar">
         <button id="prev" class="round" aria-label="Назад"><svg class="ic"><use href="assets/icons.svg#arrow-left"/></svg></button>
         <span class="index" aria-live="polite"></span>
@@ -83,7 +78,7 @@
         <figure class="print"><img src="assets/img/masha.webp" alt="Маша Ростунова в мастерской" loading="lazy"></figure>
         <div>
           <h2>Маша Ростунова</h2>
-          <p>На крыше дома Маша разглядела <button class="dragonfly" aria-label="Рассмотреть стрекозу под лупой" aria-haspopup="dialog">стрекозу.<svg class="ic" aria-hidden="true"><use href="assets/icons.svg#magnifying-glass-plus"/></svg></button> Стоило задержать взгляд, и у старой антенны в лунном свете появились крылья.</p>
+          <p>На крыше дома Маша разглядела стрекозу. Стоило задержать взгляд, и у старой антенны в лунном свете появились крылья.</p>
           <p>Такие превращения Маша называет скрытым сюрреализмом. У каждой её картины есть реальное место. Многие из них совсем рядом с мастерской на Васильевском острове.</p>
           <a href="#gallery" data-go="gallery" class="primary">Смотреть картины <svg class="ic"><use href="assets/icons.svg#arrow-right"/></svg></a>
           <a href="https://t.me/masha_rostunova" class="text-link" target="_blank" rel="noopener">Дневник в Telegram ↗</a>
@@ -105,26 +100,9 @@
   </main>
   <dialog id="viewer" aria-label="Подробный просмотр">
     <button class="round close" aria-label="Закрыть"><svg class="ic"><use href="assets/icons.svg#x"/></svg></button>
-    <button class="inspect-toggle line-action"></button>
     <div class="slides"></div>
     <div class="caption"></div>
     <div class="switches"></div>
-    <section class="study" hidden aria-labelledby="study-title">
-      <div class="study-stage">
-        <div class="study-picture">
-          <img alt="" draggable="false">
-          <div class="lens" aria-hidden="true"></div>
-        </div>
-        <p class="study-hint">Лупу можно двигать по картине</p>
-      </div>
-      <div class="study-notes">
-        <div class="study-kicker">Под лупой</div>
-        <h2 id="study-title"></h2>
-        <div class="details-list" role="group" aria-label="Детали картины"></div>
-        <p class="detail-note" aria-live="polite" aria-atomic="true"></p>
-        <button class="other-study line-action" hidden>Другой этюд <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#arrow-right"/></svg></button>
-      </div>
-    </section>
   </dialog>
   <noscript>Для прогулки по карте включите JavaScript. <a href="https://t.me/masha_rostunova">Смотреть работы в канале художницы</a></noscript>
 </body>
