@@ -13,9 +13,9 @@
   <link rel="icon" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/eb-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/island.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="works.js?v=2" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="works.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#start">К началу прогулки</a>
@@ -62,15 +62,24 @@
       </div>
     </section>
     <section class="layer gallery" aria-label="Галерея картин" hidden>
-      <div class="gallery-top">
-        <h2>Галерея</h2>
-        <div class="filter" role="group" aria-label="Показывать работы">
-          <button data-filter="all" aria-pressed="true">Все работы</button>
-          <button data-filter="route" aria-pressed="false">На карте</button>
-          <button data-filter="available" aria-pressed="false">В мастерской</button>
+      <div class="gallery-guide">
+        <div class="gallery-top">
+          <h2>Галерея</h2>
+          <div class="selection">
+            <select aria-label="Показывать работы">
+              <option value="all">Все работы</option>
+              <option value="route">На карте</option>
+              <option value="available">В мастерской</option>
+            </select>
+            <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#caret-right"/></svg>
+          </div>
         </div>
+        <div class="chapters" aria-label="Темы галереи" role="group"></div>
+        <a class="visit" href="#studio" data-go="studio">
+          <span>Встречи в мастерской <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></span>
+          Севкабель Порт
+        </a>
       </div>
-      <div class="chapters" aria-label="Темы галереи" role="group"></div>
       <div class="collection"></div>
     </section>
     <section class="layer profile" id="artist" hidden aria-label="О художнице">
@@ -90,9 +99,10 @@
         <figure class="print"><img src="assets/img/studio.webp" alt="Окно, кисти и палитра в мастерской на Севкабеле" loading="lazy"></figure>
         <div>
           <h2>В мастерской</h2>
-          <p>Посмотреть картины вживую и купить оригинал можно в мастерской Маши в Севкабель Порту. О встрече договоритесь заранее.</p>
+          <p>В мастерской в Севкабель Порту можно посмотреть картины вживую и купить оригинал. Маша принимает гостей по договорённости.</p>
+          <p>На арт-вечерах Маша показывает, как увидеть второй образ в городском пейзаже. Напишите ей, чтобы узнать дату ближайшей встречи.</p>
           <address>Санкт-Петербург, Кожевенная линия, 34<br>Корпус 3, этаж 4, мастерская 3408</address>
-          <a class="primary" href="https://vk.me/masha_rostunova" target="_blank" rel="noopener">Написать в ВК <svg class="ic"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+          <a class="primary" href="https://vk.me/masha_rostunova" target="_blank" rel="noopener">Написать Маше в ВК <svg class="ic" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
           <a class="text-link" href="https://sevcableport.ru/resident/masterskaya-mashi-rostunovoj/" target="_blank" rel="noopener">Как найти мастерскую ↗</a>
         </div>
       </div>

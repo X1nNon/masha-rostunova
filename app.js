@@ -91,61 +91,62 @@ function filtered(mode=filter){
   return album.filter(w=>mode==='all'||(mode==='route'?onMap(w):w.available))
 }
 const specs=w=>[w.date,'Холст, масло',w.size+'&nbsp;см'].filter(Boolean).join(' &nbsp;·&nbsp; ')
-function feature(w){
-  return '<button class="tile feature" data-work="'+w.id+'" style="--scene:url('+photo(w.id)+')">'+
-    '<span class="feature-picture"><img src="'+photo(w.id)+'" alt=""></span>'+
-    '<span class="feature-info"><span class="loc">'+icon('map-pin')+w.place+'</span>'+
-    '<strong>'+w.title+'</strong><span class="specs">'+specs(w)+'</span>'+
-    '<span class="feature-note">'+notes[w.id]+'</span>'+
-    '<span class="discover">'+(w.partner?'Оба этюда':'История картины')+icon('arrow-right')+'</span></span></button>'
+const selection=$('.selection select')
+for(const option of selection.options){
+  option.textContent+=' ('+filtered(option.value).length+')'
 }
-function smaller(w){
-  return '<button class="tile companion" data-work="'+w.id+'">'+
-    '<span class="shelf"><img loading="lazy" src="'+photo(w.id)+'" alt=""></span>'+
-    '<span class="label"><strong>'+w.title+'</strong><span class="specs">'+specs(w)+'</span>'+
-    '<span class="note">'+notes[w.id]+'</span></span></button>'
+selection.addEventListener('change',()=>{
+  filter=selection.value
+  drawGallery()
+})
+function painting(w){
+  const [width,height]=w.pixels
+  return '<button class="tile" data-work="'+w.id+'">'+
+    '<span class="canvas" style="--ratio:'+width/height+'"><img src="'+photo(w.id)+'" width="'+width+'" height="'+height+'" alt="" loading="lazy"></span>'+
+    '<span class="label"><strong>'+w.title+'</strong>'+icon('arrow-up-right')+
+      '<span class="specs">'+specs(w)+'</span></span></button>'
 }
-function chapterHeading(c,index){
+function chapterHeading(c){
   const n=c.items.length
   const count=n+' '+(n===1?'работа':n<5?'работы':'работ')
   return '<header class="chapter-heading">'+
-    '<div class="chapter-meta">Глава '+two(index+1)+'<span>'+count+'</span></div>'+
     '<h3 id="title-'+c.id+'">'+c.name+'</h3>'+
+    '<div class="chapter-meta"><span>'+count+'</span></div>'+
     '<svg class="chapter-sketch" viewBox="0 0 680 144" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="assets/chapters.svg#'+c.id+'"/></svg>'+
     '</header>'
 }
+// На узком экране оглавление закреплено над картинами, на широком оно слева.
+function chapterTop(){
+  const nav=$('.chapters')
+  return gallery.getBoundingClientRect().top+(getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0)
+}
 function goChapter(id){
-  const section=$('[data-section="'+id+'"]')
+  const section=$('#chapter-'+id)
   if(!section)return
-  const destination=section.offsetTop-$('.mast').offsetHeight-$('.chapters').offsetHeight
-  gallery.scrollTo({top:Math.max(0,destination),behavior:reduced.matches?'instant':'smooth'})
+  const destination=gallery.scrollTop+section.getBoundingClientRect().top-chapterTop()
+  gallery.scrollTo({top:section===gallery.querySelector('.chapter')?0:destination,behavior:reduced.matches?'instant':'smooth'})
 }
 function markChapter(){
   if(view!=='gallery')return
   const sections=$$('.chapter',gallery)
   const bottom=gallery.scrollTop+gallery.clientHeight>=gallery.scrollHeight-2
-  const threshold=($('.chapters').getBoundingClientRect().bottom+gallery.clientHeight)/2
+  const threshold=(chapterTop()+gallery.getBoundingClientRect().bottom)/2
   const active=bottom ? sections.at(-1) : sections.filter(s=>s.getBoundingClientRect().top<=threshold).at(-1)||sections[0]
-  for(const b of $$('.chapters button')) {
+  for(const b of $$('.chapters button')){
     if(b.dataset.chapter===active?.dataset.section)b.setAttribute('aria-current','true')
     else b.removeAttribute('aria-current')
   }
 }
 gallery.addEventListener('scroll',markChapter,{passive:true})
 function drawGallery(){
-  $$('.filter button').forEach(b=>{
-    b.setAttribute('aria-pressed',b.dataset.filter===filter)
-    if(!b.querySelector('sup'))b.insertAdjacentHTML('beforeend','<sup>'+filtered(b.dataset.filter).length+'</sup>')
-  })
+  selection.value=filter
   const list=filtered()
   const groups=chapters.map(c=>({...c,items:list.filter(w=>c.ids.includes(w.id))})).filter(c=>c.items.length)
-  $('.chapters').innerHTML=groups.map((c,i)=>'<button data-chapter="'+c.id+'" aria-controls="chapter-'+c.id+'"><span aria-hidden="true">'+two(i+1)+'</span>'+c.name+'</button>').join('')
-  $('.collection').innerHTML=groups.map((c,i)=>{
-    const [lead,...others]=c.items
-    return '<section class="chapter" id="chapter-'+c.id+'" data-section="'+c.id+'" aria-labelledby="title-'+c.id+'">'+
-      chapterHeading(c,i)+
-      feature(lead)+(others.length?'<div class="companions" style="--n:'+others.length+'">'+others.map(smaller).join('')+'</div>':'')+'</section>'
-  }).join('')
+  $('.chapters').innerHTML=groups.map((c,i)=>'<button data-chapter="'+c.id+'" aria-controls="chapter-'+c.id+'"><span aria-hidden="true">'+two(i+1)+'</span>'+c.name+icon('arrow-right')+'</button>').join('')
+  $('.collection').innerHTML=groups.map(c=>
+    '<section class="chapter" id="chapter-'+c.id+'" data-section="'+c.id+'" aria-labelledby="title-'+c.id+'">'+
+      chapterHeading(c)+'<div class="paintings" data-count="'+c.items.length+'">'+c.items.map(painting).join('')+'</div></section>'
+  ).join('')
   gallery.scrollTop=0
   markChapter()
 }
@@ -168,11 +169,18 @@ function openWork(w,viaGallery=false,push=true) {
     (partner?'<span class="hand-label">'+item.title+'</span><span class="dimensions">'+item.size+' см</span>':'')+'</button>'
   const art=frame(w,'art')+(partner?frame(partner,'partner')+'<button class="compare" data-look="both">'+icon('arrows-out-simple')+'Рассмотреть вместе</button>':'')
   const credit=external(tg(w.post),'Рассказ Маши')
-  const msg='https://vk.me/masha_rostunova?text='+encodeURIComponent('Здравствуйте, Маша! Подскажите, пожалуйста, можно ли посмотреть картину "'+w.title+'" в мастерской?')
-  const links=external(msg,w.available?'Уточнить наличие':'Спросить о картине')+credit+(w.audio?external(tg(w.audio),'Аудиогид'):'')
   const duo=partner&&!fromGallery
+  const subject=duo?'этюды "'+w.title+'" и "'+partner.title+'"':'картину "'+w.title+'"'
+  const msg='https://vk.me/masha_rostunova?text='+encodeURIComponent('Здравствуйте, Маша! Можно ли купить '+subject+'? Подскажите, пожалуйста, цену.')
+  const links=external(msg,'Уточнить цену и наличие')
+  const sources=credit+(w.audio?external(tg(w.audio),'Аудиогид'):'')
   const title=duo?'Два этюда из дома Шишкина':w.title
-  const html='<div class="words '+(title.length>29?'long':'')+'"><div class="loc">'+icon('map-pin')+w.place+'</div><h2 tabindex="-1">'+title+'</h2><div class="measure">'+(duo?'Холст, масло &nbsp;·&nbsp; 20 × 20 и 20 × 30 см':specs(w))+'</div>'+w.text.map(s=>'<p>'+s+'</p>').join('')+'<div class="links">'+links+'</div></div><div class="exhibit'+(partner?' paired':'')+'">'+art+photoBox+'</div>'
+  const html='<div class="words '+(title.length>29?'long':'')+'">'+
+    '<div class="loc">'+icon('map-pin')+w.place+'</div><h2 tabindex="-1">'+title+'</h2>'+
+    '<div class="measure">'+(duo?'Холст, масло &nbsp;·&nbsp; 20 × 20 и 20 × 30 см':specs(w))+'</div>'+
+    '<div class="links">'+links+'</div>'+w.text.map(s=>'<p>'+s+'</p>').join('')+
+    '<div class="sources">'+sources+'</div></div>'+
+    '<div class="exhibit'+(partner?' paired':'')+'">'+art+photoBox+'</div>'
   $('.spread').innerHTML=html
   $('.spread').scrollTop=0
   $('.index').textContent=two(selected+1)+' / '+two(sequence.length)
@@ -291,7 +299,6 @@ document.addEventListener('click',e=>{
   if(el.dataset.go){e.preventDefault();show(el.dataset.go);return}
   if(el.dataset.id){if(performance.now()>blockClick)openWork(works.find(w=>w.id===el.dataset.id));return}
   if(el.dataset.work){openWork(works.find(w=>w.id===el.dataset.work),true);return}
-  if(el.dataset.filter){filter=el.dataset.filter;drawGallery();return}
   if(el.dataset.chapter){goChapter(el.dataset.chapter);return}
   if(el.dataset.look){look(el.dataset.look);return}
   if(el===burger){toggleMenu(!menu.classList.contains('visible'));return}
